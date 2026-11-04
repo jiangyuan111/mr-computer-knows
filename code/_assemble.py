@@ -8,6 +8,19 @@ import pathlib
 
 from prompt_head import build_prompt, SCOPE_ALL
 
+
+def force_utf8_stdio() -> None:
+    """把 stdout / stderr 就地切成 UTF-8。
+
+    与两个采集器里的同名函数一致：Windows 英文系统的控制台代码页是 cp1252，
+    打印中文会 UnicodeEncodeError。reconfigure 不换文件对象，管道与重定向同样有效。
+    """
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass
+
 DATA_MARK = "# 数据部分"
 
 BROWSER_HEAD = """# 第二部分：浏览器历史
@@ -53,6 +66,7 @@ def main(out_path: str, part_path: str) -> int:
 
 
 if __name__ == "__main__":
+    force_utf8_stdio()
     if len(sys.argv) != 3:
         print("用法: python _assemble.py <主输出.md> <浏览器段.md>", file=sys.stderr)
         sys.exit(1)

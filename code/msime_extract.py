@@ -32,6 +32,22 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Iterator, Optional
 
+
+def force_utf8_stdio() -> None:
+    """把 stdout / stderr 就地切成 UTF-8。
+
+    Windows 上 Python 的输出编码跟随控制台代码页：中文系统是 cp936，
+    英文系统是 cp1252。后者一打印中文就 UnicodeEncodeError。
+
+    用 reconfigure 而不是换文件对象：管道、重定向、被别的程序当子进程
+    调用时同样生效，且已有的缓冲内容不会丢。errors="replace" 兜住极端字符。
+    """
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError, OSError):
+            pass  # 被替换成非 TextIOWrapper（如某些 IDE 控制台）时跳过
+
 # ---------------------------------------------------------------- 常量
 
 ENTRY_SIZE = 60          # 实测记录槽长
@@ -930,4 +946,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    force_utf8_stdio()
     sys.exit(main())

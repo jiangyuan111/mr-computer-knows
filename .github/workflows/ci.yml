@@ -13,6 +13,12 @@ jobs:
   check:
     name: 检查 (${{ matrix.os }} / py${{ matrix.python }})
     runs-on: ${{ matrix.os }}
+    # Windows runner 的控制台代码页是 cp1252，Python 默认按它编码 stdout，
+    # 一打印中文就 UnicodeEncodeError。代码里已经用 force_utf8_stdio() 兜住，
+    # 这里再加一层，保证解释器自身（含 traceback）也按 UTF-8 输出。
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
     strategy:
       fail-fast: false
       matrix:
