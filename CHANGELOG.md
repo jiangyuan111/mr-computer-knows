@@ -45,6 +45,14 @@
 - 不在磁盘留存中间结果，不写注册表、不装服务、不开机自启
 - 无需管理员权限（`--all-users` 除外，需手动开启）
 
+### 修复
+
+- **Windows 英文系统与 CI 下的中文输出崩溃**：控制台代码页为 cp1252 时，
+  Python 默认按它编码 stdout，一打印中文就抛 `UnicodeEncodeError`。
+  三个命令行脚本现在在入口把 stdout / stderr 重设为 UTF-8；
+  CI 另加 `PYTHONUTF8=1` 与 `PYTHONIOENCODING=utf-8` 双保险。
+  复现方式：`PYTHONIOENCODING=cp1252 python code/browser_extract.py --self-test`
+
 ### 已知限制
 
 - 词库格式无独立词频字段，无法区分"出现过"与"高频"
