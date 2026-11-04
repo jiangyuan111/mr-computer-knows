@@ -106,17 +106,21 @@ tools\build.bat
 或者不用脚本，手写命令（cmd 里一行）：
 
 ```bat
-python -m PyInstaller --noconfirm --onefile --windowed --name Computer-TELL-you-who-you-are --distpath dist --workpath build --specpath build code\app.py
+python -m PyInstaller --noconfirm --clean --distpath dist --workpath build tools\app.spec
 ```
 
-产物在 `dist\Computer-TELL-you-who-you-are.exe`（约 11 MB，自带 Python 运行时）。
+产物在 `dist\Computer-TELL-you-who-you-are.exe`（约 8.3 MB，自带 Python 运行时）。
+
+体积已经做过一轮优化，规则都写在 `tools/app.spec` 的注释里：排除被间接引入的
+OpenSSL 库（5 MB）、裁掉 Tk 用不到的 Tcl 时区表与编码表、优化字节码。
+不用这个 spec、自己手写命令行参数的话，产物会回到 11 MB 左右。
 
 注意事项：
 
 - 只支持 **64 位** Windows（用 64 位 Python 打包的）
 - 未签名，首次运行会被 SmartScreen 拦一次：点「更多信息」→「仍要运行」
 - 部分杀毒软件会启发式误报 PyInstaller 产物。源码全在这里，可以自己看、自己打包
-- 每次启动会解包到 `%TEMP%\_MEIxxxx`（约 30 MB），正常退出自动删除
+- 每次启动会解包到 `%TEMP%\_MEIxxxx`（约 19 MB），正常退出自动删除
 
 ### 方式三：命令行（无界面，适合脚本化）
 

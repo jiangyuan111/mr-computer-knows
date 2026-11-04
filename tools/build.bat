@@ -68,16 +68,23 @@ if errorlevel 1 (
 )
 
 REM -- 2. Build
+REM    The .spec holds the size optimisation rules (exclude the indirectly
+REM    pulled-in OpenSSL, trim unused Tcl data, optimise bytecode). Pass no
+REM    --onefile / --windowed / --name here: those live in the spec now.
 echo.
 echo [2/4] Building (1-3 minutes)...
 echo.
 
-"%PY%" -m PyInstaller --noconfirm --clean --onefile --windowed ^
-    --name "Computer-TELL-you-who-you-are" ^
+if not exist "%ROOT%\tools\app.spec" (
+    echo [ERROR] tools\app.spec not found - incomplete download?
+    pause
+    exit /b 1
+)
+
+"%PY%" -m PyInstaller --noconfirm --clean ^
     --distpath "%ROOT%\dist" ^
     --workpath "%ROOT%\build" ^
-    --specpath "%ROOT%\build" ^
-    "code\app.py"
+    "%ROOT%\tools\app.spec"
 
 if errorlevel 1 (
     echo.

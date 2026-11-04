@@ -5,6 +5,17 @@
 
 ## [未发布]
 
+### 变更
+
+- **exe 体积 11.1 MB → 8.3 MB（−25%）**，功能与输出完全不变。
+  打包方式从一长串命令行参数改为 `tools/app.spec`，规则写进注释：
+  - 排除 `_hashlib`，去掉被 `tempfile → random → hashlib` 间接引入的
+    `libcrypto-3.dll`（4.99 MB）——本程序零网络，`hashlib` 有纯 Python 兜底
+  - 裁掉 Tk 用不到的 Tcl 数据：时区表 2.1 MB、多语言消息 353 KB、
+    82 张编码表只留 7 张、`tcltest` 测试框架（合计 4.4 MB → 0.68 MB）
+  - `optimize=2` 编译字节码，去掉 docstring 与 assert，再省 284 KB
+- `tools/build.bat` 改为调用该 spec；README 的打包命令同步更新。
+
 ## [0.1.0] - 2026-11-04
 
 首个公开版本。
