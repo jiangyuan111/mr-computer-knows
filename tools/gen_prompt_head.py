@@ -22,6 +22,16 @@
   4. 手工对齐两处兜底版：
        code/msime_extract.py  : _PROMPT_FALLBACK
        code/browser_extract.py: _PROMPT_FALLBACK
+
+⚠ 自 v12 起，本脚本已不是当前运行版本的产出途径。
+
+   v9–v11 的规程是 docs/写作守则.md 的逐字切片，所以用生成的方式保证一字不差。
+   v12 重写了三处（6.2 细分机制、5.2 候选表、颜文字规则），结构已与守则分叉，
+   不再是「守则的子串」，而是独立定稿。当前运行版本以 code/prompt_head.py
+   文件头的版本沿革为准。
+
+   直接运行本脚本，会用 v9 守则覆盖 code/prompt_head.py，把 v12 冲掉。
+   除非你在重现 v9 历史版本，否则不要运行它。
 """
 import pathlib
 

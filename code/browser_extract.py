@@ -1216,12 +1216,14 @@ def extract_en_terms(titles: Counter, min_df: int = 2) -> list[tuple[str, int]]:
 # ══════════════════════════════════════════════════════════════════════
 
 # 单独拷走 browser_extract.py 时的降级 prompt（正常情况走 prompt_head.py）
-# 内容对应《用户画像写作守则 · v9》的核心版，按浏览器单源裁剪。
+# 主版本：code/prompt_head.py 的 v12；本段是 v9 的「核心版」，按浏览器单源裁剪。
+# 差异已知：v12 把 6.2 细分机制从「允许」改成「该拆必须拆」，颜文字 3–5 收到 3–4，
+#           本段尚未跟进。只在导入 prompt_head 失败时才走到这里，允许落后一版。
 #
 # ⚠ 第三处手工同步点。三份内容互不依赖，是为了让任意单个 .py 能被单独拷走：
-#     1. code/prompt_head.py            ← 由 tools/gen_prompt_head.py 生成
-#     2. code/msime_extract.py          ← _PROMPT_FALLBACK（词库单源）
-#     3. code/browser_extract.py        ← 本段（浏览器单源）
+#     1. code/prompt_head.py            ← v12 起为手工定稿（v9–v11 由 gen_prompt_head.py 生成）
+#     2. code/msime_extract.py          ← _PROMPT_FALLBACK（词库单源，现为 v9 核心版）
+#     3. code/browser_extract.py        ← 本段（浏览器单源，现为 v9 核心版）
 #   改规程时三处都要动。
 _PROMPT_FALLBACK = """# 用户画像写作守则（核心版 · 仅浏览器）
 
