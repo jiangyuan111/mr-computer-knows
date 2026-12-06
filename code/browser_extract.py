@@ -1676,7 +1676,13 @@ def self_test() -> int:
         md = build_md([a1, a2], {"now": "2024-06-01 12:00", "scope": "测试"}, False)
         # 检查 prompt 头是否存在。用守则标题里的稳定成分，不绑版本号——
         # 否则每次改规程版本都要动自检，这个检查就成了维护负担。
-        check("md 含 prompt 头", "用户画像写作守则" in md)
+        # v9 的标题是「用户画像写作守则」，v12 改成了「画像输出规程 · v12（最终版）」。
+        # 绑死任何一个版本的字面量，改一次规程就要动一次自检，这条检查迟早会被改坏；
+        # 这里只认「md 开头确实挂了一段规程」这件事。
+        head = md[:400]
+        check("md 含 prompt 头",
+              head.lstrip().startswith("#") and ("规程" in head or "守则" in head),
+              (head.strip().splitlines()[0][:40] if head.strip() else "空"))
         check("md 含站点排行", "站点访问排行" in md)
         check("md 默认不含完整 URL", "github.com/owner/repo" not in md)
         check("md 生成成功且有体积", len(md) > 3000, f"{len(md)} 字符")
